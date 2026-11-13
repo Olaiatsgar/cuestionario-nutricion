@@ -486,11 +486,6 @@ html body .send__card h2{font-weight:700;text-transform:none;letter-spacing:-.01
 html body .send__card .btn{background:var(--rosa-deep);color:#fff;border:0}
 html body .install{background:var(--bg-elevated);border:0;border-radius:20px}
 /* Botones − / + junto a reps y peso */
-.stp{display:flex;align-items:center;gap:4px;min-width:0}
-.stp input{flex:1}
-.stp__b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--rosa-soft);color:var(--accent);font-size:16px;font-weight:700;line-height:1;display:grid;place-items:center}
-.stp__b:active{transform:scale(.9)}
-.is-saved .stp__b{display:none}
 /* Temporizador de descanso */
 .rest{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);z-index:30;background:var(--ink);color:var(--cream);border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(43,36,34,.25);transition:transform .45s var(--bounce);font-family:var(--font-sans)}
 .rest.on{transform:translate(-50%,0)}
@@ -670,8 +665,8 @@ html body .hero .today{position:relative;z-index:2}
           var lab = r.t ? (r.t===1 ? 'Serie '+r.s+'<small>tramo 1</small>' : '<small>tramo '+r.t+'</small>') : lbl;
           var ps = pv[si] || []; if (ps[0] || ps[1]) lab += '<small class="log__prev">ant.: '+esc(ps[0]||'–')+' × '+(ps[1] ? esc(ps[1])+' kg' : '–')+'</small>';
           return '<span class="log__l'+(r.t===1 && r.s>1 ? ' log__l--new' : '')+'">'+lab+'</span>'+
-            '<span class="stp"><button type="button" class="stp__b" data-stp="-1" aria-label="Una repetición menos">−</button><input type="text" inputmode="numeric" data-ex="'+i+'" data-s="'+si+'" data-f="0" value="'+esc(sv[0]||'')+'"'+ro+' placeholder="–" aria-label="'+e[0]+', '+lbl+': repeticiones"><button type="button" class="stp__b" data-stp="1" aria-label="Una repetición más">+</button></span>'+
-            '<span class="stp"><button type="button" class="stp__b" data-stp="-2.5" aria-label="2,5 kg menos">−</button><input type="text" inputmode="decimal" data-ex="'+i+'" data-s="'+si+'" data-f="1" value="'+esc(sv[1]||'')+'"'+ro+' placeholder="kg" aria-label="'+e[0]+', '+lbl+': peso en kg"><button type="button" class="stp__b" data-stp="2.5" aria-label="2,5 kg más">+</button></span>';
+            '<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-ex="'+i+'" data-s="'+si+'" data-f="0" value="'+esc(sv[0]||'')+'"'+ro+' placeholder="–" aria-label="'+e[0]+', '+lbl+': repeticiones">'+
+            '<input type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-ex="'+i+'" data-s="'+si+'" data-f="1" value="'+esc(sv[1]||'')+'"'+ro+' placeholder="kg" aria-label="'+e[0]+', '+lbl+': peso en kg">';
         }).join('')+'</div></div></div></li>';
     }).join('')+'</ol><p class="ex__total">Total: '+w.total+'</p>'+
       (w.tips?'<div class="tips"><span class="tips__t">Tips</span><ul>'+w.tips.map(function(t){return t.indexOf('* ')===0 ? '<li class="ast">'+t.slice(2)+'</li>' : '<li>'+t+'</li>'}).join('')+'</ul></div>':'')+
@@ -1386,18 +1381,6 @@ html body .hero .today{position:relative;z-index:2}
     });
     // refresca las marcas de hecho al guardar
     mainEl.addEventListener('click', function(e){ if (e.target.closest('[data-act]')) setTimeout(renderToday, 50); });
-
-    // − / + : reps de 1 en 1, peso de 2,5 en 2,5
-    mainEl.addEventListener('click', function(e){
-      var b = e.target.closest('[data-stp]'); if (!b) return;
-      var inp = b.parentNode.querySelector('input'); if (!inp || inp.readOnly) return;
-      var step = parseFloat(b.getAttribute('data-stp')), v = parseFloat(String(inp.value).replace(',','.'));
-      if (isNaN(v)) v = 0;
-      v = Math.max(0, Math.round((v + step)*100)/100);
-      inp.value = String(v).replace('.',',');
-      inp.dispatchEvent(new Event('input', {bubbles:true}));
-      maybeRest(inp);
-    });
 
     // Temporizador: arranca al completar reps y peso de una serie
     var restEl = document.getElementById('rest'), restT = document.getElementById('restT'), left = 0, tm = null, lastKey = '';
