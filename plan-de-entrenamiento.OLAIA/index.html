@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&family=Poppins:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Pinyon+Script&family=Poppins:ital,wght@0,300;0,400;0,500;1,300&display=swap">
 <style>
 /* Misma estética que el cuestionario inicial: marrón Roasted + rosa bebé palo · Pinyon Script + Poppins */
 :root{
@@ -556,10 +556,46 @@ body.sec-open #month:not([hidden]){animation-delay:.06s}
 /* Sin título: arriba del todo, directamente Entrenamiento / Dieta */
 html body .hero__band{padding:calc(22px + env(safe-area-inset-top,0px)) 0 0;margin-bottom:0}
 html body .hero .today{margin-top:0}
+/* ===== 7 · Kinetic type en la entrada (15 nov) ===== */
+html body .intro{perspective:600px}
+html body .intro__n{animation:none;font-weight:200;font-size:58px;letter-spacing:0;display:flex;align-items:flex-start;justify-content:center;gap:2px}
+.intro__n .kn{display:inline-block;opacity:0;transform-origin:50% 100%;
+  animation:knIn 1.1s cubic-bezier(.16,1,.3,1) both,knWeight 2.2s ease-in-out both,knWave 1.6s ease-in-out infinite;
+  animation-delay:calc(.1s + var(--i) * 140ms),calc(.1s + var(--i) * 140ms),calc(1.3s + var(--i) * 160ms)}
+.intro__n small.kn{font-size:.45em;margin-top:.25em}
+@keyframes knIn{0%{opacity:0;transform:translateX(75vw) scaleX(1.9) skewX(-28deg)}55%{opacity:1;transform:translateX(-10px) scaleX(.82) skewX(8deg)}78%{transform:translateX(3px) scaleX(1.06) skewX(-2deg)}100%{opacity:1;transform:none}}
+@keyframes knWeight{0%{font-weight:800}45%{font-weight:800}100%{font-weight:200}}
+@keyframes knWave{0%,100%{translate:0 0}50%{translate:0 -5px}}
+html body .intro__hi{animation:none;opacity:1}
+.intro__hi .k{display:inline-block;opacity:0;transform-origin:50% 100%;animation:kin .7s cubic-bezier(.34,1.45,.64,1) both;animation-delay:calc(1.05s + var(--i) * 45ms)}
+@keyframes kin{0%{opacity:0;transform:translateY(1em) rotateX(-90deg) scaleY(1.6)}60%{opacity:1}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.intro__n .kn,.intro__hi .k{animation:none;opacity:1;transform:none}}
+/* ===== 6 · Glassmorphism en los botones (15 nov) ===== */
+html body .today,html body .months .arrow,html body .sum-btn,html body .wo__btn,html body .week.is-now .wo__btn,html body .tool,html body .chev{
+  background:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.75);
+  -webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 20px -12px rgba(120,60,70,.38)}
+html body .sum-btn{border-color:rgba(185,120,126,.55)}
+html body .months{background:rgba(238,231,224,.62);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+html body .is-open > .week__btn .chev,html body .is-open > .wo__row .wo__btn .chev,html body .is-open > .ex__head .chev,html body .is-open > .dfold__head .chev{background:var(--ink);color:var(--rosa)}
+/* ===== Entrenamiento / Dieta: selección de cristal líquido (15 nov) ===== */
+html body .today{background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.65);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 2px rgba(185,120,126,.18),0 10px 26px -14px rgba(120,60,70,.45)}
+html body .today__b{color:rgba(43,36,34,.55);font-weight:500;transition:color .35s,font-weight .35s,transform .25s var(--bounce)}
+html body .today__b[aria-expanded="true"]{background:transparent;color:var(--ink);font-weight:700}
+html body .today__ind{background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.45) 55%,rgba(255,240,242,.6) 100%);
+  border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(4px) saturate(1.9) brightness(1.06);backdrop-filter:blur(4px) saturate(1.9) brightness(1.06);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -3px 6px rgba(185,120,126,.28),inset 3px 0 6px rgba(255,255,255,.55),inset -3px 0 6px rgba(214,150,162,.25),0 6px 16px -6px rgba(120,60,70,.45),0 1px 2px rgba(120,60,70,.15);
+  overflow:hidden;scale:1 1;
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1),width .6s cubic-bezier(.34,1.56,.64,1),scale .6s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+html body .today__ind::before{content:"";position:absolute;left:12%;right:12%;top:1px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:.85}
+html body .today__ind::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 80% at 50% 120%,rgba(233,170,180,.35),transparent 70%)}
+html body .today__ind.stretch{scale:1 .8;transition:transform .19s cubic-bezier(.3,0,.6,1),width .19s cubic-bezier(.3,0,.6,1),scale .19s ease-out,opacity .3s}
+@media (prefers-reduced-motion:reduce){html body .today__ind,html body .today__ind.stretch{transition:opacity .2s}}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><span class="intro__n">98<small>%</small></span><p class="intro__hi" id="hi">Hola, Olaia</p></div>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__n"><span class="kn" style="--i:0">9</span><span class="kn" style="--i:1">8</span><small class="kn" style="--i:2">%</small></span><p class="intro__hi" id="hi">Hola, Olaia</p></div>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
 
 <header class="wrap hero">
@@ -1422,9 +1458,18 @@ html body .hero .today{margin-top:0}
     (function(){
       var it = document.getElementById('intro'); if (!it) return;
       var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Kinetic type: el saludo entra letra a letra desde abajo
+      (function(el){ var i = 0;
+        (function walk(n){ Array.prototype.slice.call(n.childNodes).forEach(function(c){
+          if (c.nodeType === 3){ var fr = document.createDocumentFragment();
+            c.textContent.split('').forEach(function(ch){ if (ch === ' '){ fr.appendChild(document.createTextNode(' ')); return; }
+              var sp = document.createElement('span'); sp.className = 'k'; sp.style.setProperty('--i', i++); sp.textContent = ch; fr.appendChild(sp); });
+            n.replaceChild(fr, c); }
+          else walk(c); }); })(el);
+      })(document.getElementById('hi'));
       function bye(){ if (!it.parentNode) return; it.classList.add('out'); setTimeout(function(){ it.remove(); }, 450);
         if (!document.body.classList.contains('sec-open')){ var eb = todayEl.querySelector('[data-go="entreno"]'); if (eb) eb.click(); } }
-      setTimeout(bye, rm ? 1600 : 3100);
+      setTimeout(bye, rm ? 1600 : 3600);
       it.addEventListener('click', bye);
     })();
     var todayEl = document.getElementById('today');
@@ -1441,7 +1486,13 @@ html body .hero .today{margin-top:0}
       if (lastInd){ ind.style.transform = 'translateX('+lastInd.l+'px)'; ind.style.width = lastInd.w+'px'; ind.style.opacity = lastInd.o; }
       requestAnimationFrame(function(){ requestAnimationFrame(function(){
         var b = on || todayEl.querySelector('.today__b'), l = b.offsetLeft, w = b.offsetWidth, o = on ? 1 : 0;
-        ind.style.transform = 'translateX('+l+'px)'; ind.style.width = w+'px'; ind.style.opacity = o; lastInd = {l:l, w:w, o:o};
+        if (lastInd && lastInd.o && o && lastInd.l !== l){
+          // gota líquida: primero se estira cubriendo los dos botones, luego se recoge en el nuevo
+          var L = Math.min(lastInd.l, l), R = Math.max(lastInd.l + lastInd.w, l + w);
+          ind.classList.add('stretch'); ind.style.transform = 'translateX('+L+'px)'; ind.style.width = (R-L)+'px'; ind.style.opacity = 1;
+          setTimeout(function(){ ind.classList.remove('stretch'); ind.style.transform = 'translateX('+l+'px)'; ind.style.width = w+'px'; }, 190);
+        } else { ind.style.transform = 'translateX('+l+'px)'; ind.style.width = w+'px'; ind.style.opacity = o; }
+        lastInd = {l:l, w:w, o:o};
       }); });
     }
     var lastInd = null;
