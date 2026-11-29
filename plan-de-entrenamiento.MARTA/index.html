@@ -533,6 +533,8 @@ html body .sum-btn[data-guide]{color:#7A3248;background:radial-gradient(120% 140
 html body .sum-btn[data-guide]::before{content:'';position:absolute;left:10%;right:10%;top:2px;height:45%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
 /* Resumen de entreno: título subrayado y ejercicios con puntitos */
 html body .si__dot{grid-row:span 2;align-self:start;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:#BD6479;justify-self:center}
+html body .sum:not(.rev):not(.gui) .sum__bar .wrap{justify-content:flex-start}
+html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
 </style>
 </head>
 <body>
@@ -1407,8 +1409,7 @@ html body .si__dot{grid-row:span 2;align-self:start;width:6px;height:6px;margin-
       return '<section class="sess sess--ent"><div class="sess__h"><h3>'+w.name+'</h3></div>'+
         '<ol class="si">'+rows+'</ol></section>';
     }).join('');
-    sum.innerHTML = '<div class="sum__bar"><div class="wrap"><button type="button" class="gui__back" data-sum-close aria-label="Volver">'+
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b>Resumen</b></div></div>'+
+    sum.innerHTML = '<div class="sum__bar"><div class="wrap"><b>Resumen</b></div></div>'+
       '<div class="wrap sum__body"><div class="tabs sum__tabs" role="tablist" aria-label="Qué ver">'+
       '<button type="button" class="tab" role="tab" data-sumtab="entreno" aria-selected="'+(sumTab==='entreno')+'">Entrenamiento</button>'+
       '<button type="button" class="tab" role="tab" data-sumtab="dieta" aria-selected="'+(sumTab==='dieta')+'">Dieta</button></div>'+
@@ -1420,7 +1421,7 @@ html body .si__dot{grid-row:span 2;align-self:start;width:6px;height:6px;margin-
   function openSum(){
     sumFrom = document.activeElement; buildSum(); sum.scrollTop = 0;
     sum.classList.add('open'); document.body.classList.add('sum-on');
-    var c = sum.querySelector('[data-sum-close]'); setTimeout(function(){ c.focus({preventScroll:true}); }, 50);
+    var c = sum.querySelector('[data-sum-close]') || sum.querySelector('[data-sumtab]'); setTimeout(function(){ if (c) c.focus({preventScroll:true}); }, 50);
   }
   function closeSum(){
     sum.classList.remove('open'); document.body.classList.remove('sum-on');
