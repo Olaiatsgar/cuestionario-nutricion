@@ -1650,7 +1650,13 @@ html body::before{height:calc(env(safe-area-inset-top,0px) + 14px);background:tr
   (function(){
     var it = document.getElementById('intro'); if (!it) return;
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function bye(){ if (!it.parentNode) return; it.classList.add('out'); setTimeout(function(){ it.remove(); }, 500); }
+    function bye(){ if (!it.parentNode) return; it.classList.add('out'); setTimeout(function(){ it.remove(); }, 500);
+      // Al terminar la mancuerna, el entrenamiento (o la dieta) sube de abajo arriba, tarjeta a tarjeta
+      var vis = [document.getElementById('month'), document.getElementById('diet')].filter(function(el){ return el && !el.hidden; });
+      var els = []; vis.forEach(function(el){ els = els.concat(Array.prototype.slice.call(el.querySelectorAll('[data-pop]'))); });
+      els.forEach(function(el){ el.style.transition = 'none'; el.classList.remove('in'); });
+      void document.body.offsetWidth;
+      setTimeout(function(){ els.forEach(function(el){ el.style.transition = ''; el.classList.add('in'); }); }, 40); }
     setTimeout(bye, rm ? 1200 : 2900); it.addEventListener('click', bye);
   })();
 </script>
