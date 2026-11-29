@@ -1525,7 +1525,10 @@ html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
       else {
         if (sum.classList.contains('open')) closeSum();
         if (rev.classList.contains('open')) closeRev();
-        if ((store._tab||'entreno') !== n) setTab(n); window.scrollTo({top:0, behavior:'smooth'});
+        var cambia = (store._tab||'entreno') !== n;
+        if (cambia) setTab(n); window.scrollTo({top:0, behavior:'smooth'});
+        // La dieta entra de abajo arriba, como las demás pantallas
+        if (cambia && n === 'dieta' && dietEl.animate) dietEl.animate([{ transform:'translateY(100vh)' }, { transform:'none' }], { duration:600, easing:'cubic-bezier(.22,1,.36,1)' });
       }
       mark();
     });
