@@ -6,7 +6,7 @@
 <title>Plan de Marta</title>
 <!-- App instalable (PWA): icono, nombre y pantalla completa al añadirla a la pantalla de inicio -->
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<meta name="theme-color" content="#B5546E">
+<meta name="theme-color" content="#BD6479">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plan Marta">
@@ -50,16 +50,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 /* Cabecera */
 /* Rosa frambuesa (antes burdeos): cabecera y franja de meses/semanas */
 html .hero{position:relative;isolation:isolate;margin-bottom:28px;padding-top:calc(64px + env(safe-area-inset-top,0px))}
-html .hero::before{content:'';position:absolute;top:-200px;bottom:-64px;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,#B5546E 0%,#B5546E 62%,rgba(181,84,110,.72) 76%,rgba(181,84,110,.32) 89%,rgba(181,84,110,0) 100%)}
+html .hero::before{content:'';position:absolute;top:-200px;bottom:-64px;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;pointer-events:none;background:linear-gradient(180deg,#BD6479 0%,#BD6479 62%,rgba(189,100,121,.72) 76%,rgba(189,100,121,.32) 89%,rgba(189,100,121,0) 100%)}
 html body{overflow-x:clip}
 /* Zona de la barra de estado del móvil (app instalada): burdeos y la franja de meses se pega debajo */
-html body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#B5546E;z-index:20;pointer-events:none}
+html body::before{content:'';position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:#BD6479;z-index:20;pointer-events:none}
 html .months{top:env(safe-area-inset-top,0px)}
 html .hero h1{color:#F7EDEE}
 html .hero h1 .script.nm{color:#FCE1E7}
 html .hero .sub,html .hero .eyebrow{background:linear-gradient(135deg,#FFF6F8,#F9E3E8);-webkit-background-clip:text;background-clip:text}
 html .hero .sub__rule{background:#F9E3E8}
-html .months{background:linear-gradient(180deg,rgba(200,110,134,.94),rgba(188,96,121,.94));border-bottom-color:rgba(255,255,255,.18)}
+html .months{background:linear-gradient(180deg,rgba(206,122,144,.78),rgba(194,108,132,.78));border-bottom-color:rgba(255,255,255,.18)}
 html .months .chip{color:#F6E2E6}
 html .months .chip:hover{color:#fff;background:rgba(255,255,255,.12)}
 html .months .chip[aria-pressed="true"]{background:#F7EDEE;color:#7A4552}
@@ -417,6 +417,122 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
   *{transition-duration:.01s!important;animation:none!important}
   html.anim [data-pop]{opacity:1;transform:none}
 }
+/* ===== Botones de cristal (glassmorphism) · 29 nov ===== */
+html body .tabs,html body .arrow,html body .sum-btn,html body .wo__btn,html body .tool,html body .chev{
+  background:linear-gradient(135deg,rgba(255,255,255,.5) 0%,rgba(255,255,255,.1) 45%,rgba(236,178,192,.24) 100%);
+  border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(10px) saturate(1.9);backdrop-filter:blur(10px) saturate(1.9);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(181,84,110,.22),inset 0 -8px 12px -8px rgba(181,84,110,.28),0 10px 22px -12px rgba(120,40,60,.5)}
+html body .sum-btn{border-color:rgba(255,255,255,.85)}
+/* Tarjetas de semana también de cristal */
+html body #month .week{
+  background:linear-gradient(135deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.18) 50%,rgba(236,178,192,.22) 100%);
+  border:1px solid rgba(255,255,255,.8);
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),inset -1px -1px 0 rgba(181,84,110,.18),0 14px 30px -18px rgba(120,40,60,.5)}
+html body #month .week.is-open{border-color:rgba(255,255,255,.9);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(181,84,110,.22),0 18px 36px -18px rgba(120,40,60,.55)}
+/* Entrenamiento / Dieta: la selección es una gota de cristal (agua) en vez de la pastilla oscura */
+html body .tab{color:rgba(36,25,21,.55);transition:color .3s}
+html body .tab[aria-selected="true"]{position:relative;color:var(--ink);font-weight:700;
+  background:linear-gradient(180deg,rgba(255,255,255,.85) 0%,rgba(255,255,255,.45) 55%,rgba(255,232,238,.65) 100%);
+  border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(4px) saturate(1.9) brightness(1.05);backdrop-filter:blur(4px) saturate(1.9) brightness(1.05);
+  box-shadow:inset 0 1.5px 1px #fff,inset 0 -3px 6px rgba(181,84,110,.28),inset 3px 0 6px rgba(255,255,255,.55),inset -3px 0 6px rgba(214,140,160,.25),0 6px 16px -6px rgba(120,40,60,.45);
+  animation:gotaTab .6s cubic-bezier(.34,1.56,.64,1)}
+html body .tab[aria-selected="true"]::before{content:"";position:absolute;left:14%;right:14%;top:2px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+@keyframes gotaTab{0%{transform:scale(.85,1.1)}40%{transform:scale(1.12,.86)}70%{transform:scale(.97,1.04)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){html body .tab[aria-selected="true"]{animation:none}}
+/* Semanas pasadas: fondo blanco (sin gris), con «Semana N» en gris · Semanas futuras: fondo blanco, «Semana N» rosa */
+html body #month .week.is-past,html body #month .week:not(.is-now):not(.is-past){background:rgba(255,255,255,.94)}
+html body #month .week.is-past{opacity:1;filter:none}
+html body #month .week.is-past .week__num{color:#9C9290}
+html body #month .week.is-past .week__dates{color:#A9A09D}
+/* Flechas de los meses: blancas, de cristal */
+html body .months .arrow,html body .arrow{color:#8E3F55;
+  background:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.78) 50%,rgba(255,240,244,.88) 100%);
+  border:1px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+  box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(181,84,110,.18),inset 0 -5px 8px -5px rgba(181,84,110,.25),0 6px 14px -6px rgba(90,25,45,.45)}
+html body .months .arrow:disabled{opacity:.45}
+/* Semana actual: fondo rosa suave (no chillón) y botones de dentro algo más claros que el fondo */
+html body #month .week.is-now{
+  background:linear-gradient(135deg,rgba(255,255,255,.74) 0%,rgba(255,243,245,.66) 50%,rgba(245,222,228,.62) 100%);
+  -webkit-backdrop-filter:blur(16px) saturate(1.05);backdrop-filter:blur(16px) saturate(1.05)}
+html body #month .week.is-now .wo__btn,html body #month .week.is-now .tool:not(.has-val),html body #month .week.is-now .wo .chev{
+  background:linear-gradient(135deg,rgba(255,255,255,.82) 0%,rgba(255,255,255,.6) 55%,rgba(255,240,244,.7) 100%);
+  border-color:rgba(255,255,255,.95);box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 rgba(181,84,110,.16),0 5px 12px -8px rgba(120,40,60,.35)}
+html body #month .week.is-now .tool.has-val{background:rgba(255,255,255,.75)}
+/* Botón Resumen algo más clarito */
+html body .sum-btn{background:linear-gradient(135deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.66) 55%,rgba(255,242,246,.78) 100%);border-color:rgba(255,255,255,.95)}
+/* Franja de meses algo más transparente, con desenfoque */
+html body .months{-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+html body #month .week:not(.is-now):not(.is-past) .week__num{color:#7B5442}
+/* Barra inferior de cristal (estilo Threads) */
+html body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:40;width:min(calc(100% - 32px),440px);display:flex;justify-content:space-between;align-items:center;padding:6px;border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.55),rgba(255,255,255,.22) 50%,rgba(240,200,210,.32));border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);box-shadow:0 10px 30px rgba(120,50,70,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.dock__b{position:relative;flex:1;height:52px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#9B5A6B;transition:background .3s,color .3s,transform .2s;-webkit-tap-highlight-color:transparent}
+.dock__b:active{transform:scale(.92)}
+.dock__b svg{width:26px;height:26px}
+.dock__b[aria-current="true"]{color:#7A3248;background:linear-gradient(135deg,rgba(189,100,121,.30),rgba(189,100,121,.16));box-shadow:inset 0 1px 2px rgba(120,50,70,.18),0 1px 0 rgba(255,255,255,.7)}
+.dock__b[aria-current="true"] svg .fill{fill:currentColor}
+.dock__dot{position:absolute;top:9px;left:calc(50% + 7px);width:10px;height:10px;border-radius:50%;background:#E5364B;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transform:scale(0);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.dock__b.has-dot .dock__dot{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){.dock__dot,.dock__b{transition:none}}
+html body .dock{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(6px) saturate(1.6);-webkit-backdrop-filter:blur(6px) saturate(1.6);box-shadow:0 8px 24px rgba(120,50,70,.12),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.2)}
+html body .dock__b[aria-current="true"]{background:rgba(110,40,60,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+/* Barra = gota de agua */
+html body .dock{background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.16),rgba(255,255,255,.03) 55%,rgba(255,255,255,.08) 100%);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);-webkit-backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);box-shadow:0 10px 28px rgba(120,50,70,.14),0 2px 6px rgba(120,50,70,.08),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -3px 8px rgba(255,255,255,.35),inset 3px 0 10px rgba(255,255,255,.18),inset -3px 0 10px rgba(255,255,255,.18),inset 0 -1px 0 rgba(140,60,80,.12)}
+html body .dock::before{content:'';position:absolute;left:8%;right:8%;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+html body .dock__b[aria-current="true"]{background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.28),rgba(110,40,60,.10) 70%);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 5px rgba(255,255,255,.3),0 2px 6px rgba(110,40,60,.12)}
+html body .dock__b[aria-current="true"]{color:#6E2A3F;background:linear-gradient(180deg,rgba(120,45,66,.26),rgba(120,45,66,.20));box-shadow:inset 0 1px 2px rgba(80,25,40,.22),inset 0 -1px 0 rgba(255,255,255,.35),0 1px 0 rgba(255,255,255,.5)}
+html body .dock__b[data-dock="resumen"][aria-current="true"] svg path{stroke:#fff}
+html body .dock__b[data-dock="enviar"][aria-current="true"] svg path:not(.fill){stroke:#fff}
+html body .rev .dquest{margin-top:8px}
+html body .sum .sum__body{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+html body .rev .sum__bar .wrap{min-height:56px}
+html body .rev .sum__body{padding-top:20px}html body .rev .dquest{margin-top:0;padding-top:0}html body .rev .dqw{margin-top:0}
+/* Barra: se encoge al bajar, se expande al subir o al tocar */
+html body .dock{transition:width .45s cubic-bezier(.32,.72,0,1),padding .45s cubic-bezier(.32,.72,0,1),bottom .45s cubic-bezier(.32,.72,0,1)}
+html body .dock__b{transition:height .45s cubic-bezier(.32,.72,0,1),background .3s,color .3s,transform .2s}
+html body .dock__b svg{transition:width .45s cubic-bezier(.32,.72,0,1),height .45s cubic-bezier(.32,.72,0,1)}
+html body .dock.is-mini{width:min(calc(100% - 140px),250px);padding:4px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+html body .dock.is-mini .dock__b{height:40px}
+html body .dock.is-mini .dock__b svg{width:20px;height:20px}
+html body .dock.is-mini .dock__dot{top:5px;left:calc(50% + 5px);width:8px;height:8px}
+@media (prefers-reduced-motion:reduce){html body .dock,html body .dock__b,html body .dock__b svg{transition:none}}
+/* Encogido progresivo (--p de 0 a 1) */
+html body .dock{--p:0;width:calc(min(calc(100% - 32px),440px) * (1 - .34 * var(--p)));padding:calc(6px - 2px * var(--p));bottom:calc(14px - 6px * var(--p) + env(safe-area-inset-bottom,0px));transition:none}
+html body .dock .dock__b{height:calc(52px - 12px * var(--p));transition:background .3s,color .3s,transform .2s}
+html body .dock .dock__b svg{width:calc(26px - 6px * var(--p));height:calc(26px - 6px * var(--p));transition:none}
+html body .dock.dock--soft{transition:width .7s cubic-bezier(.22,1,.36,1),padding .7s cubic-bezier(.22,1,.36,1),bottom .7s cubic-bezier(.22,1,.36,1)!important}
+html body .dock.dock--soft .dock__b{transition:height .7s cubic-bezier(.22,1,.36,1),background .3s,color .3s,transform .2s!important}
+html body .dock.dock--soft .dock__b svg{transition:width .7s cubic-bezier(.22,1,.36,1),height .7s cubic-bezier(.22,1,.36,1)!important}
+html body .gui .guide{margin-top:4px}
+html body .gui .sum__bar .wrap{justify-content:space-between;min-height:56px}
+html body .gui__back{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:-10px;padding:0;background:none;border:0;box-shadow:none;color:#8E3F55;-webkit-tap-highlight-color:transparent}
+html body .gui__back svg{width:26px;height:26px}
+html body .gui__back:active{opacity:.5}
+html body .sum .nuevo{color:#D0313D!important;font-weight:500}
+html body .sum:not(.rev) .sum__bar .wrap{min-height:56px}
+/* Casilla: enviar también la última semana de entreno */
+html body .dcheck{display:flex;align-items:flex-start;gap:12px;margin:18px 0 4px;padding:14px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent}
+html body .dcheck input{position:absolute;opacity:0;pointer-events:none}
+html body .dcheck__box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid #BD6479;background:#fff;color:#fff;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+html body .dcheck__box svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .25s cubic-bezier(.34,1.56,.64,1)}
+html body .dcheck input:checked + .dcheck__box{background:#BD6479}
+html body .dcheck input:checked + .dcheck__box svg{opacity:1;transform:none}
+html body .dcheck input:focus-visible + .dcheck__box{box-shadow:0 0 0 4px rgba(235,195,202,.6)}
+html body .dcheck__t{font-size:15px;line-height:1.45;color:var(--text)}
+html body .send[hidden]{display:none!important}
+html body .sum__tabs{margin:2px 0 14px}
+html body .sum__nada{color:var(--text-dim);font-size:14px;margin:0 0 12px}
+html body .sess--dieta .si{list-style:none;padding-left:0}
+html body .sess--dieta .si li{grid-template-columns:1fr}
+/* Botón Guía con el cristal de gota de la barra inferior */
+html body .sum-btn[data-guide]{color:#7A3248;background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.22),rgba(255,255,255,.04) 55%,rgba(255,255,255,.1) 100%);border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);-webkit-backdrop-filter:blur(2.5px) saturate(1.9) brightness(1.04);box-shadow:0 6px 18px rgba(120,50,70,.14),0 1px 4px rgba(120,50,70,.08),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -3px 8px rgba(255,255,255,.35),inset 3px 0 8px rgba(255,255,255,.18),inset -3px 0 8px rgba(255,255,255,.18);position:relative;overflow:hidden}
+html body .sum-btn[data-guide]::before{content:'';position:absolute;left:10%;right:10%;top:2px;height:45%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,0));pointer-events:none}
+/* Resumen de entreno: título subrayado y ejercicios con puntitos */
+html body .si__dot{grid-row:span 2;align-self:start;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:#BD6479;justify-self:center}
 </style>
 </head>
 <body>
@@ -424,7 +540,6 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
 
 <header class="wrap hero">
   <h1><span class="ln"><span>Plan de</span> <span class="script nm">Marta</span></span></h1>
-  <p class="sub" data-pop style="--d:.26s"><span class="sub__rule" aria-hidden="true"></span>Registro semanal de entrenamiento y dieta</p>
 </header>
 
 <div class="wrap"><div class="install" id="install" hidden>
@@ -437,10 +552,7 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
   <button type="button" class="install__x" id="remindX" aria-label="Cerrar aviso">×</button>
 </div></div>
 
-<div class="wrap"><div class="tabs" role="tablist" aria-label="Secciones">
-  <button type="button" class="tab" role="tab" data-tab="entreno" aria-selected="true">Entrenamiento</button>
-  <button type="button" class="tab" role="tab" data-tab="dieta" aria-selected="false">Dieta</button>
-</div></div>
+
 
 <nav class="months" aria-label="Meses">
   <div class="wrap months__row">
@@ -450,10 +562,16 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
   </div>
 </nav>
 
+<nav class="dock" aria-label="Menú">
+  <button type="button" class="dock__b" data-dock="entreno" aria-label="Entrenamiento"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect class="fill" x="2.5" y="8.5" width="3.5" height="7" rx="1"/><rect class="fill" x="18" y="8.5" width="3.5" height="7" rx="1"/><path d="M6 10.5v3M18 10.5v3M6 12h12"/><rect class="fill" x="6" y="6.5" width="2.8" height="11" rx="1"/><rect class="fill" x="15.2" y="6.5" width="2.8" height="11" rx="1"/></svg><span class="dock__dot"></span></button>
+  <button type="button" class="dock__b" data-dock="dieta" aria-label="Dieta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="fill" d="M12 7.5c-1.6-1.3-5.5-1.6-6.8 1.8-1.2 3.2.6 8.7 3.6 10.4 1.2.7 2.2.2 3.2.2s2 .5 3.2-.2c3-1.7 4.8-7.2 3.6-10.4C17.5 5.9 13.6 6.2 12 7.5z"/><path d="M12 7.5c0-2 1-3.6 2.8-4.2"/></svg><span class="dock__dot"></span></button>
+  <button type="button" class="dock__b" data-dock="resumen" aria-label="Resumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect class="fill" x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke-width="1.7"/></svg><span class="dock__dot"></span></button>
+  <button type="button" class="dock__b" data-dock="enviar" aria-label="Revisión de progreso semanal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path class="fill" d="M4 4.5l16.5 7.5L4 19.5l2.6-7.5z"/><path d="M6.6 12h7"/></svg><span class="dock__dot"></span></button>
+</nav>
 <main class="wrap" id="month"></main>
 <main class="wrap" id="diet" hidden></main>
 
-<section class="wrap send">
+<section class="wrap send" hidden>
   <div class="send__card">
     <h2>Enviar avances</h2>
     <p>Cuando termines una semana, o cuando quieras, envíame todo lo que llevas apuntado: días, series, pesos, notas, satisfacción, fatiga y recuperación.</p>
@@ -462,9 +580,8 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
   </div>
 </section>
 
-<section class="wrap legend">
+<section class="wrap legend" hidden>
   <div class="guide">
-    <h2>Cómo leer las series</h2>
     <dl>
       <dt>Lineal</dt><dd>Todas las series con el mismo peso y las mismas repeticiones. «3 × 15» son tres series de quince.</dd>
       <dt>Top set</dt><dd>La serie más pesada del ejercicio, con un peso que te deje dentro del rango que marca (por ejemplo, 8-10).</dd>
@@ -526,11 +643,46 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
   };
   // Series a registrar, deducidas de lo que marca el plan (3 × 12 → Serie 1-3 · Top set + Back off 1-2 · Dropset)
   // Devuelve las filas a registrar: { l: etiqueta, i: posición del dato guardado, t: tramo (solo dropset) }
+  // Cambios de plan con fecha: desde la semana del 30 nov 2026 (diciembre) Glúteo A cambia
+  var CAMBIO_DIC = new Date(2026,10,30);
+  W.ga2 = { name:'Glúteo A', ex:[
+      ['Abducción en máquina *','Lineal',['4 × 12']],
+      ['Hip thrust en máquina','Top set + back off',TB],
+      ['Sentadilla búlgara con mancuerna *','Lineal + dropset',['Lineal 1 × 10-12','Dropset 2 × 7 + 7 + 7']],
+      ['Patada de glúteo','Top set + back off',TB],
+      ['Hiperextensiones *','Lineal + dropset',['Lineal 2 × 12-14','Dropset 1 × 12-14 + ½ peso + sin peso al fallo']]
+    ], total:'5 ejercicios · 16 series', tips:[
+      '* En la abducción puedes colocar una almohadilla lumbar o esterilla para ganar recorrido.',
+      '* En la sentadilla búlgara: primero una serie normal. Luego, en las dos series dropset, coge dos mancuernas: haces 7 reps, descansas 5 s, sueltas una, haces 7 reps, descansas 5 s y haces 7 sin carga.',
+      '* En las hiperextensiones mantén una leve flexión de columna y haz una pausa en la fase concéntrica. En la última serie: 12-14 reps con tu peso, sin descansar bajas a la mitad de peso y sigues, y al final sin peso hasta el fallo.'
+    ]};
+  // Torso desde diciembre: elevaciones frontales con disco o polea, 3 × 10-12 (antes 2 × 12)
+  // y remo hammer con back off 2 × 10-12 (antes 1 × 10-12)
+  W.ts2 = { name:W.ts.name, tips:W.ts.tips, total:W.ts.total.replace(/(\d+) series/, function(m,n){ return (+n+2)+' series'; }),
+    ex:W.ts.ex.map(function(e){
+      if (/^Elevaciones frontales/.test(e[0])) return ['Elevaciones frontales con disco o polea','Lineal',['3 × 10-12']];
+      if (/^Remo hammer/.test(e[0])) return [e[0], e[1], ['Top set 1 × 8-10','Back off 2 × 10-12']];
+      return e; }) };
+  // Cuádriceps desde diciembre: extensión de cuádriceps 3 × 10-12 (antes 2 × 12) y femoral tumbado 1 × 8-10 + 2 × 10-12 (antes 3 × 12)
+  W.pi2 = { name:W.pi.name, tips:W.pi.tips, total:W.pi.total.replace(/(\d+) series/, function(m,n){ return (+n+1)+' series'; }),
+    ex:W.pi.ex.map(function(e){
+      if (e[0] === 'Extensión de cuádriceps') return [e[0],'Lineal',['3 × 10-12']];
+      if (e[0] === 'Femoral tumbado') return [e[0],'Top set + back off',TB];
+      return e; }) };
+  // Glúteo B desde diciembre: puente de glúteo top set 1 × 8-10 + back off 1 × 10-12 + 3.ª serie dropset (antes 3 × 12)
+  W.gb2 = { name:W.gb.name, tips:W.gb.tips, total:W.gb.total,
+    ex:W.gb.ex.map(function(e){
+      if (/^Puente de glúteo/.test(e[0])) return [e[0],'Top set + back off + dropset',['Top set 1 × 8-10','Back off 1 × 10-12','Dropset 1 × 10-12 + (−20 % de peso) 10-12 + al fallo']];
+      if (e[0] === 'Abducción en polea') return [e[0],'Top set + back off',TB];   // antes 3 × 12
+      return e; }) };
+  function wFor(id, mon){ if (mon >= CAMBIO_DIC){ if (id === 'ga') return W.ga2; if (id === 'ts') return W.ts2; if (id === 'pi') return W.pi2; if (id === 'gb') return W.gb2; } return W[id]; }
   function setsOf(e){
     var out = [];
     e[2].forEach(function(line){
       var m;
       if (e[1] === 'Dropset' && (m = line.match(/^(\d+) × (\d+(?: \+ \d+)+)/))) dropset(+m[1], m[2].split('+').length);
+      else if ((m = line.match(/^Lineal (\d+) ×/))) push('Serie', +m[1]);
+      else if ((m = line.match(/^Dropset (\d+) × (.+)$/))) dropset(+m[1], m[2].split('+').length, out.length);
       else if ((m = line.match(/^Top set (\d+)/))) push('Top set', +m[1]);
       else if ((m = line.match(/^Back off (\d+)/))) push('Back off', +m[1]);
       else if (/^Dropset/.test(line)) push('Dropset', 1);
@@ -539,10 +691,10 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     function push(l,n){ for (var k=1;k<=n;k++) out.push({ l: n>1 ? l+' '+k : (l==='Serie'?'Serie 1':l), i: out.length }); }
     // Dropset: cada serie tiene varios tramos (reps y peso distintos). El tramo 1 conserva la posición antigua de la serie
     // (así no se descoloca lo ya apuntado) y los tramos 2, 3… van detrás.
-    function dropset(n,k){
-      var base = out.length;
+    function dropset(n,k,off){
+      var base = out.length; off = off || 0;
       for (var s=0;s<n;s++) for (var d=0;d<k;d++)
-        out.push({ l: 'Serie '+(s+1)+' · tramo '+(d+1), i: d===0 ? base+s : base+n+s*(k-1)+(d-1), t: d+1, s: s+1 });
+        out.push({ l: 'Serie '+(off+s+1)+' · tramo '+(d+1), i: d===0 ? base+s : base+n+s*(k-1)+(d-1), t: d+1, s: off+s+1 });
     }
     return out;
   }
@@ -700,19 +852,19 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
   function render(){
     var m = MONTHS[current];
     var mons = mondaysOf(m);
-    var html = '<div class="month"><div class="month__title"><h2>'+fmtMonthY.format(m)+'</h2><div class="month__meta"><span>'+mons.length+(mons.length===1?' semana':' semanas')+'</span><button type="button" class="sum-btn" data-sum aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Resumen</button></div></div>';
+    var html = '<div class="month"><div class="month__title"><h2>'+fmtMonthY.format(m)+'</h2><div class="month__meta"><span>'+mons.length+(mons.length===1?' semana':' semanas')+'</span><button type="button" class="sum-btn" data-guide aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5v.01"/></svg>Guía</button></div></div>';
     mons.forEach(function(mon,wi){
       var sun = addDays(mon,6);
       var isNow = today>=mon && today<=sun, isPast = sun < today;
       var c = weekCount(mon);
-      html += '<div class="week'+(isNow?' is-now is-open':'')+(isPast?' is-past':'')+'" data-mon="'+key(mon)+'" data-pop style="--d:'+(wi*0.07).toFixed(2)+'s">'+
-        '<button class="week__btn" aria-expanded="'+isNow+'">'+
+      html += '<div class="week'+(isNow?' is-now':'')+(isPast?' is-past':'')+'" data-mon="'+key(mon)+'" data-pop style="--d:'+(wi*0.07).toFixed(2)+'s">'+
+        '<button class="week__btn" aria-expanded="false">'+
           '<span class="week__num">Semana '+(wi+1)+(isNow?'<span class="now-dot" title="Esta semana"></span>':'')+'</span>'+
           '<span class="week__dates">'+clean(fmtShort.format(mon))+' – '+clean(fmtShort.format(sun))+'</span>'+
           '<span class="progress'+(c===4?' is-full':'')+'">'+c+'/4</span>'+chev+
         '</button><div class="fold"><div><div class="week__body">';
       ORDER.forEach(function(o,oi){
-        var w = W[o[0]], day = addDays(mon,o[1]), k = key(day)+'-'+o[0];
+        var w = wFor(o[0], mon), day = addDays(mon,o[1]), k = key(day)+'-'+o[0];
         var lk = 'r-'+key(mon)+'-'+o[0], saved = store[lk] && store[lk].saved, hasDay = store['d-'+key(mon)+'-'+o[0]]!=null;
         html += '<div class="wo wo--'+o[0]+(saved?' is-saved':'')+'" data-mon="'+mon.getTime()+'" data-id="'+o[0]+'" data-lk="'+lk+'" data-wk="'+key(mon)+'-'+o[0]+'">'+
           '<div class="wo__row"><div class="wo__btn" role="button" tabindex="0" aria-expanded="false">'+
@@ -742,7 +894,7 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     if (wo.hasAttribute('data-built')) return;
     var mon = new Date(+wo.getAttribute('data-mon')), id = wo.getAttribute('data-id');
     var hasDay = store['d-'+key(mon)+'-'+id]!=null;
-    wo.querySelector('.wo__body').innerHTML = (hasDay?'':daySelect(mon)) + exList(W[id], wo.getAttribute('data-lk'));
+    wo.querySelector('.wo__body').innerHTML = (hasDay?'':daySelect(mon)) + exList(wFor(id, mon), wo.getAttribute('data-lk'));
     wo.setAttribute('data-built','');
   }
   function toggle(el){
@@ -795,6 +947,7 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
       save(); refreshDay(wo); return;
     }
     if (e.target.closest('[data-sum]')){ openSum(); return; }
+    if (e.target.closest('[data-guide]')){ openGui(); return; }
     var tl = e.target.closest('[data-tool]');
     if (tl){ openPanel(tl.closest('.wo'), tl.getAttribute('data-tool')); return; }
     var rb = e.target.closest('[data-rec]');
@@ -882,33 +1035,40 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     unDia: true,
     // Cómo se ve la foto de una comida: 'boton' (botón Ver foto), 'mini' (miniatura junto al nombre), 'lado' (foto pequeña junto a la lista)
     fotoModo: 'mini',
-    info: { pct:{ h:52, g:22, p:26 }, entreno:{ kcal:2205, h:287, p:140, g:54 }, descanso:{ kcal:2017, h:240, p:128, g:61 } },
+    info: { pct:{ h:52, g:23, p:24 }, entreno:{ kcal:2422, h:317, p:145, g:63 },   // desde el 30/11/2026 (antes 2205 kcal · 287 HC · 140 P · 54 G)
+      descanso:{ kcal:2017, h:240, p:128, g:61 } },
     pautas: [],
     comidas: [
       { id:'c1', name:{ entreno:'Desayuno', descanso:'Desayuno' }, img:{ entreno:{ src:'desayuno.jpg', alt:'Bagel con crema de cacahuete y plátano, y bagel con queso cottage, aguacate y pavo' } },
-        alt:{ entreno:[{ de:'75 g de pan', por:['1 bagel','50 g de crema de arroz'] }, { de:'50 g de pechuga de pollo', por:['100 g de claras de huevo','50 g de pechuga de pavo'] }] }, ops:[
-        { name:'', entreno:['75 g de pan','50 g de pechuga de pollo','20 g de crema de cacahuete','1 plátano','60 g de aguacate','50 g de queso cottage'],
+        alt:{ entreno:[{ de:'75 g de pan', por:['1 bagel','50 g de crema de arroz'] }, { de:'60 g de pechuga de pollo', por:['120 g de claras de huevo','60 g de pechuga de pavo'] }] }, ops:[
+        { name:'', entreno:['75 g de pan','60 g de pechuga de pollo','25 g de crema de cacahuete','1 plátano','60 g de aguacate','50 g de queso cottage'],
                    descanso:['50 g de pan tradicional','75 g de pechuga de pavo','75 g de aguacate','30 g de queso cottage'] } ] },
       { id:'c2', name:{ entreno:'Comida', descanso:'Comida' }, img:{ entreno:{ src:'comida.jpg', alt:'Gnocchi con ternera, verduras salteadas y piña con nueces' } },
         alt:{ entreno:[{ de:'80 g de arroz', por:['80 g de pasta','100 g de pan','160 g de gnocchi'] }, { de:'90 g de ternera', por:['110 g de lomo de cerdo','70 g de lomo embuchado'] }, { de:'100 g de piña', por:['100 g de kiwi','100 g de frutos rojos'] }] }, ops:[
         { name:'', entreno:['80 g de arroz','100 g de salteado de verduras','90 g de ternera','100 g de piña','10 g de nueces naturales'],
                    descanso:['80 g de arroz blanco o pasta (en seco)','100 g de filete de ternera','100 g de salteado de verduras','10 ml de aceite de oliva','100 g de piña natural'] } ] },
-      { id:'c3', name:{ entreno:'Merienda o post entreno', descanso:'Merienda' }, img:{ entreno:{ src:'merienda.jpg', alt:'Papilla de cereales con proteína y chocolate negro' } }, ops:[
-        { name:'Opción 1', entreno:['60 g de papilla multicereales','30 g de proteína whey','15 g de chocolate negro 85 %'],
+      { id:'c3', name:{ entreno:'Merienda o post entreno', descanso:'Merienda' }, img:{ entreno:{ src:'merienda.jpg', alt:'Papilla de cereales con proteína y chocolate negro' } },
+        alt:{ entreno:[{ de:'70 g de papilla multicereales', por:['70 g de crema de arroz'] }] }, ops:[
+        { name:'Opción 1', entreno:['70 g de papilla multicereales','30 g de proteína whey','15 g de chocolate negro 85 %'],
                            descanso:['60 g de pan tradicional','60 g de jamón serrano','100 g de tomate (opcional)'] },
         { name:'Opción 2', entreno:[], descanso:[] } ] },
       { id:'c4', name:{ entreno:'Cena', descanso:'Cena' }, img:{ entreno:{ src:'cena.jpg', alt:'Fajita de pollo con verduras' } },
-        alt:{ entreno:[{ de:'50 g de arroz', por:['50 g de pasta','60 g de tortillas para fajitas (1 fajita grande)','100 g de gnocchi','200 g de patata cocida o boniato'] }, { de:'100 g de pechuga de pollo', por:['100 g de pechuga de pavo','100 g de pescado blanco (dorada, lubina…)'] }] }, ops:[
-        { name:'', entreno:['50 g de arroz','100 g de verduras','100 g de pechuga de pollo'],
+        alt:{ entreno:[{ de:'60 g de arroz', por:['60 g de pasta','72 g de tortillas para fajitas','80 g de pan','120 g de gnocchi','240 g de patata cocida o boniato'] }, { de:'120 g de pechuga de pollo', por:['120 g de pechuga de pavo','120 g de pescado blanco (dorada, lubina…)'] }, { de:'10 g de aceite de oliva', por:['55 g de aguacate'] }] }, ops:[
+        { name:'', entreno:['60 g de arroz','100 g de verduras','120 g de pechuga de pollo','10 g de aceite de oliva'],
                    descanso:['250 g de patata cocida','100 g de pescado blanco (dorada, lubina…)','100 g de salteado de verduras'] } ] },
       { id:'c5', name:{ entreno:'Precama o recena', descanso:'Precama' }, img:{ entreno:{ src:'precama.jpg', alt:'Yogur griego con frutos rojos y cornflakes' } }, ops:[
-        { name:'', entreno:['125 g de yogur griego ligero natural','100 g de frutos rojos','25 g de cornflakes 0 % azúcar añadido'],
+        { name:'', entreno:['125 g de yogur griego ligero natural','100 g de frutos rojos','35 g de cornflakes 0 % azúcar añadido'],
                    descanso:['250 g de yogur griego ligero','100 g de frutos rojos','10 g de crema de almendras','15 g de chocolate negro 85 %'] } ] }
     ],
     equiv: []
   };
   var DIG = ['Buenas','Normales','Pesadas','Malas'];
   var dietEl = document.getElementById('diet');
+  var rev = document.createElement('div');
+  rev.className = 'sum rev'; rev.setAttribute('role','dialog'); rev.setAttribute('aria-modal','true'); rev.setAttribute('aria-label','Revisión de progreso semanal');
+  rev.innerHTML = '<div class="sum__bar"><div class="wrap"><b>Revisión de progreso semanal</b></div></div><div class="wrap sum__body diet" id="revBody"></div>';
+  document.body.appendChild(rev);
+  var revBody = rev.querySelector('#revBody');
   function pend(t){ return '<p class="pend">'+(t||'Pendiente de rellenar.')+'</p>'; }
   function dfold(head, body, extraCls){ return '<div class="dfold'+(extraCls?' '+extraCls:'')+'"><button type="button" class="dfold__head" aria-expanded="false">'+head+chev+'</button><div class="fold"><div><div class="dfold__body">'+body+'</div></div></div></div>'; }
   function chipsRow(field, list, val){ return '<div class="dchips">'+list.map(function(o){ return '<button type="button" class="dchip" data-dw="'+field+'" data-v="'+esc(o)+'" aria-pressed="'+(val===o)+'">'+o+'</button>'; }).join('')+'</div>'; }
@@ -932,6 +1092,7 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     h += '<div class="dq"><span class="dq__l">7. ¿Has sentido hambre en algún momento del día?</span><div class="dchips">'+
          '<button type="button" class="dchip" data-dwm="hambre" data-v="No" aria-pressed="'+(hm.indexOf('No')>-1)+'">No</button>'+
          MOMENTOS.map(function(o){ return '<button type="button" class="dchip" data-dwm="hambre" data-v="'+o+'" aria-pressed="'+(hm.indexOf(o)>-1)+'">'+o+'</button>'; }).join('')+'</div></div>';
+    h += '<label class="dcheck"><input type="checkbox" data-dentreno><span class="dcheck__box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="dcheck__t">He revisado y envío el registro de la última semana de entrenamiento</span></label>';
     h += '<button type="button" class="btn btn-primary dsend" data-dsend>Enviar revisión</button><p class="send__status" data-dsend-st>'+(d._sent ? 'Enviado el '+d._sent+'.' : '')+'</p>';
     return h+'</div>';
   }
@@ -975,9 +1136,10 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     h += '</section>';
     if (DIETA.equiv.length) h += '<section class="dmeals"><h3>Equivalencias</h3>'+dfold('<span class="dmeal__n">Qué puedo cambiar por qué<small>dentro de cada grupo</small></span>', DIETA.equiv.map(function(g){ return '<div class="dop"><span class="dop__n">'+g.g+'</span>'+(g.items.length ? '<ul>'+g.items.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>' : pend())+'</div>'; }).join(''))+'</section>';
     var W8 = dWeeks(), si = dSelIdx(W8), cw = W8[si];
-    h += '<section class="dmeals dquest"><h3>Peso y preguntas de revisión</h3><p class="dhint">Apunta tu peso cada semana. El resto de preguntas, respóndelas en tu fecha de revisión y pulsa enviar.</p><p class="dweek__f dqw">Semana '+(si+1)+' · '+clean(fmtShort.format(cw.mon))+' – '+clean(fmtShort.format(addDays(cw.mon,6)))+'</p>';
-    h += dietForm(cw.mon, si);
-    h += '</section></div>';
+    var hq = '<section class="dmeals dquest"><p class="dweek__f dqw">Semana '+dNum(W8,si)+' · '+clean(fmtShort.format(cw.mon))+' – '+clean(fmtShort.format(addDays(cw.mon,6)))+'</p>';
+    hq += dietForm(cw.mon, si) + '</section>';
+    revBody.innerHTML = hq;
+    h += '</div>';
     dietEl.innerHTML = h;
     if (document.body.classList.contains('tab-dieta')) dietNav(W8, si);
   }
@@ -990,15 +1152,16 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     document.getElementById('prev').disabled = si===0; document.getElementById('next').disabled = si===W8.length-1;
     document.querySelector('.months').setAttribute('aria-label','Semanas');
   }
+  function dNum(W8, i){ var m = W8[i].m, n = 0; for (var j = 0; j <= i; j++) if (W8[j].m === m) n++; return n; } // nº de semana dentro de su mes
   function dGo(k){ store._dsel = k; save(); renderDiet(); }
   function dget(el){ var w = el.closest('.dform'), k = w.getAttribute('data-dw-key'); store[k] = store[k] || {}; return { w:w, d:store[k], k:k }; }
   function dclean(d){ var o = {}; Object.keys(d).forEach(function(k){ if (k.charAt(0) !== '_' && d[k] !== '' && d[k] != null && !(Array.isArray(d[k]) && !d[k].length)) o[k] = d[k]; }); return o; }
-  dietEl.addEventListener('click', function(e){
+  var dietClick = function(e){
     var zm = e.target.closest('[data-zoom]'); if (zm){ e.stopPropagation(); var lb = document.createElement('div'); lb.className = 'dlb'; lb.innerHTML = '<img src="'+zm.getAttribute('data-zoom')+'" alt="'+zm.getAttribute('data-zalt')+'"><p>Toca para cerrar</p>'; lb.onclick = function(){ lb.remove(); }; document.body.appendChild(lb); return; }
     var ab = e.target.closest('[data-alt]'); if (ab){ var l = ab.nextElementSibling, open = l.hidden; l.hidden = !open; ab.setAttribute('aria-expanded', open); return; }
     var hd = e.target.closest('.dfold__head'); if (hd){ toggle(hd.parentNode); return; }
     var t = e.target.closest('[data-dtype]'); if (t){ store._dtype = t.getAttribute('data-dtype'); save(); renderDiet(); return; }
-    var ws = e.target.closest('[data-dsel]'); if (ws){ store._dsel = ws.getAttribute('data-dsel'); save(); renderDiet(); dietEl.querySelector('.dquest').scrollIntoView({block:'start'}); return; }
+    var ws = e.target.closest('[data-dsel]'); if (ws){ store._dsel = ws.getAttribute('data-dsel'); save(); renderDiet(); rev.querySelector('.dquest').scrollIntoView({block:'start'}); return; }
     var b = e.target.closest('[data-dw]');
     if (b){ var x = dget(b), f = b.getAttribute('data-dw'), v = b.getAttribute('data-v');
       if (x.d[f] === v) delete x.d[f]; else x.d[f] = v; save();
@@ -1016,24 +1179,41 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     var sb = e.target.closest('[data-dsend]');
     if (sb){ var q = dget(sb), stEl = q.w.querySelector('[data-dsend-st]'), datos = dclean(q.d), wi = +q.w.getAttribute('data-wi');
       var W8 = dWeeks(), pesos = [];
-      for (var pi = wi; pi >= 0; pi--){ var pd = store['dw-'+key(W8[pi].mon)]; if (pi < wi && pd && pd._sent) break; if (pd && pd.peso) pesos.unshift('Semana '+(pi+1)+' ('+clean(fmtShort.format(W8[pi].mon))+'): '+pd.peso+' kg'); }
+      for (var pi = wi; pi >= 0; pi--){ var pd = store['dw-'+key(W8[pi].mon)]; if (pi < wi && pd && pd._sent) break; if (pd && pd.peso) pesos.unshift('Semana '+dNum(W8,pi)+' ('+clean(fmtShort.format(W8[pi].mon))+'): '+pd.peso+' kg'); }
       if (pesos.length) datos.peso = pesos.join(' · ');
+      // Casilla: también se envía la última semana de entrenamiento realizada
+      var conEntreno = !!(q.w.querySelector('[data-dentreno]') || {}).checked, semEntreno = null;
+      var todas = [];
+      if (conEntreno){ todas = collect(); var conDatos = todas.filter(function(x){ return x.entrenos.length; }); semEntreno = conDatos.length ? conDatos[conDatos.length-1] : null; }
+      if (conEntreno && !semEntreno){ stEl.textContent = 'No hay ninguna semana de entrenamiento apuntada para enviar. Desmarca la casilla o apunta tus entrenos.'; stEl.className = 'send__status err'; return; }
       if (!Object.keys(datos).length){ stEl.textContent = 'Responde al menos una pregunta antes de enviar.'; stEl.className = 'send__status err'; return; }
       var mon = W8[wi].mon;
-      var payload = { origen:'avances-entreno', tipo:'dieta', clienta:CLIENTA, plan:'Dieta', semanas:[{ mes:fmtMonthY.format(W8[wi].m), semana:wi+1, fechas:clean(fmtShort.format(mon))+' – '+clean(fmtShort.format(addDays(mon,6))), recuperacion:null, dieta:datos, entrenos:[] }], planNutri: planNutri() };
+      var payload = { origen:'avances-entreno', tipo:'dieta', clienta:CLIENTA, plan:'Dieta', semanas:[{ mes:fmtMonthY.format(W8[wi].m), semana:dNum(W8,wi), fechas:clean(fmtShort.format(mon))+' – '+clean(fmtShort.format(addDays(mon,6))), recuperacion:null, dieta:datos, entrenos:[] }], planNutri: planNutri() };
+      var post = function(body){ return fetch(ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(body) }); };
       sb.disabled = true; stEl.className = 'send__status'; stEl.textContent = 'Enviando…';
-      fetch(ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload) })
-      .then(function(){ var now = new Date(); q.d._sent = now.toLocaleDateString('es-ES')+' a las '+now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}); save();
-        stEl.textContent = '¡Enviado! Tu entrenadora ya tiene tus respuestas de esta semana.'; stEl.className = 'send__status ok';
+      // Un solo envío (un solo correo): revisión + última semana de entreno. «semanas» lleva todo lo apuntado para los informes.
+      if (semEntreno) payload.entreno = { plan:'Fase de ganancia', ultima:semEntreno, semanas:todas };
+      post(payload)
+      .then(function(){ var now = new Date(), cuando = now.toLocaleDateString('es-ES')+' a las '+now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}); q.d._sent = cuando;
+        if (semEntreno){ store._sent = cuando; store._sentTs = now.getTime(); delete store._pending; var rb = document.getElementById('remind'); if (rb) rb.hidden = true; }
+        save();
+        stEl.textContent = semEntreno ? '¡Enviado! Tu entrenadora ya tiene tu revisión y el registro de tu semana de entreno ('+semEntreno.fechas+').' : '¡Enviado! Tu entrenadora ya tiene tus respuestas de esta semana.'; stEl.className = 'send__status ok';
         var wb = chipsEl.querySelector('[data-wk="'+key(mon)+'"]'); if (wb && wb.textContent.indexOf('✓') < 0) wb.textContent += ' ✓'; })
       .catch(function(){ stEl.textContent = 'No se ha podido enviar. Revisa tu conexión y vuelve a intentarlo. Tus respuestas siguen guardadas.'; stEl.className = 'send__status err'; })
       .then(function(){ sb.disabled = false; });
     }
-  });
-  dietEl.addEventListener('input', function(e){
+  };
+  var dietInput = function(e){
     var f = e.target.getAttribute('data-dwt'); if (!f) return;
     var x = dget(e.target); if (e.target.value === '') delete x.d[f]; else x.d[f] = e.target.value; save();
-  });
+  };
+  dietEl.addEventListener('click', dietClick); rev.addEventListener('click', dietClick);
+  dietEl.addEventListener('input', dietInput); rev.addEventListener('input', dietInput);
+  var revFrom = null;
+  function openRev(){ revFrom = document.activeElement; renderDiet(); rev.scrollTop = 0; rev.classList.add('open'); document.body.classList.add('sum-on'); }
+  function closeRev(){ rev.classList.remove('open'); if (!document.querySelector('.sum.open')) document.body.classList.remove('sum-on'); if (revFrom && revFrom.focus) revFrom.focus({preventScroll:true}); }
+  rev.addEventListener('click', function(e){ if (e.target.closest('[data-rev-close]')) closeRev(); });
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape' && rev.classList.contains('open')) closeRev(); });
   // Pestañas Entreno / Dieta
   function setTab(t){
     document.body.classList.toggle('tab-dieta', t==='dieta');
@@ -1099,7 +1279,7 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
       mondaysOf(m).forEach(function(mon,wi){
         var entrenos = [];
         ORDER.forEach(function(o){
-          var id = o[0], w = W[id], wk = key(mon)+'-'+id, log = store['r-'+wk] || {v:[]};
+          var id = o[0], w = wFor(id, mon), wk = key(mon)+'-'+id, log = store['r-'+wk] || {v:[]};
           var d = store['d-'+wk], done = !!store[key(addDays(mon,o[1]))+'-'+id];
           var ejercicios = [];
           w.ex.forEach(function(e,i){
@@ -1181,25 +1361,59 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     var desde = store._sentTs || store._firstUse, box = document.getElementById('remind');
     if (now - desde > 7*DAY && !store._pending && collect().length) box.hidden = false;
     document.getElementById('remindX').addEventListener('click', function(){ box.hidden = true; });
-    document.getElementById('remindBtn').addEventListener('click', function(){ doSend(false); sendBtn.scrollIntoView({block:'center'}); });
+    document.getElementById('remindBtn').addEventListener('click', function(){ box.hidden = true; openRev(); }); // los avances van ahora con la revisión
   })();
 
   // --- Resumen: el plan de la semana en una pantalla aparte ---
   var sum = document.createElement('div');
   sum.className = 'sum'; sum.setAttribute('role','dialog'); sum.setAttribute('aria-modal','true'); sum.setAttribute('aria-label','Resumen semanal');
+  var sumTab = 'entreno';
+  // Dieta anterior para marcar en rojo lo que cambie (al cambiar la dieta, guardar aquí la versión vieja: { info:{...}, comidas:{'Comida':[...]} })
+  var DIETA_ANTES = { comidas:{   // dieta hasta el 29/11/2026
+    'Precama o recena':['125 g de yogur griego ligero natural','100 g de frutos rojos','25 g de cornflakes 0 % azúcar añadido'],
+    'Desayuno':['75 g de pan','50 g de pechuga de pollo','20 g de crema de cacahuete','1 plátano','60 g de aguacate','50 g de queso cottage'],
+    'Merienda o post entreno':['60 g de papilla multicereales','30 g de proteína whey','15 g de chocolate negro 85 %'],
+    'Cena':['50 g de arroz','100 g de verduras','100 g de pechuga de pollo'] } };
+  function sumDieta(){
+    var I = DIETA.info.entreno, A = DIETA_ANTES, red = function(nv, t){ return nv ? '<span class="nuevo">'+t+'</span>' : t; };
+    var macro = [['Kcal','kcal',''],['Hidratos','h',' g'],['Proteína','p',' g'],['Grasa','g',' g']].map(function(r,i){
+      var nv = A && A.info && A.info[r[1]] !== I[r[1]];
+      return '<li><span class="si__n">'+(i+1)+'</span><span class="si__name">'+r[0]+'</span><span class="sr"><span'+(nv?' class="nuevo"':'')+'>'+I[r[1]]+r[2]+'</span></span></li>';
+    }).join('');
+    var h = '';
+    DIETA.comidas.forEach(function(c, ci){
+      var nm = typeof c.name === 'string' ? c.name : c.name.entreno, antes = A && A.comidas && A.comidas[nm];
+      var items = []; c.ops.forEach(function(o){ (o.entreno || []).forEach(function(x){ items.push(x); }); });
+      if (!items.length) return;
+      h += '<section class="sess sess--dieta"><div class="sess__h"><h3>'+nm+'</h3></div><ul class="si">'+
+        items.map(function(x){ return '<li><span class="si__name">'+red(antes && antes.indexOf(x) < 0, x)+'</span></li>'; }).join('')+'</ul></section>';
+    });
+    if (!A) h = '<p class="sum__nada">Sin cambios en la dieta por ahora.</p>' + h;
+    return h;
+  }
   function buildSum(){
     var cards = ORDER.map(function(o,oi){
-      var w = W[o[0]];
+      var hoyLun = new Date(today); hoyLun.setDate(hoyLun.getDate() - ((hoyLun.getDay()+6)%7));
+      if (hoyLun < CAMBIO_DIC) hoyLun = CAMBIO_DIC; // el resumen ya enseña el plan nuevo de diciembre
+      var w = wFor(o[0], hoyLun), old = W[o[0]];
+      var norm = function(t){ return String(t).replace(/\s*\*\s*$/,'').trim().toLowerCase(); };
       var rows = w.ex.map(function(e,i){
-        return '<li><span class="si__n">'+(i+1)+'</span><span class="si__name">'+e[0]+'</span><span class="sr">'+e[2].map(function(l){return '<span>'+l+'</span>'}).join('')+'</span></li>';
+        var byName = null;
+        if (w !== old) old.ex.forEach(function(oe){ if (norm(oe[0]) === norm(e[0])) byName = oe; });
+        var oe = byName || old.ex[i] || ['',[],[]], isNewName = w !== old && !byName;
+        var nm = isNewName ? '<span class="nuevo">'+e[0]+'</span>' : e[0];
+        return '<li><span class="si__n">'+(i+1)+'</span><span class="si__name">'+nm+'</span><span class="sr">'+e[2].map(function(l){ var nv = w !== old && oe[2].indexOf(l) < 0; return '<span'+(nv?' class="nuevo"':'')+'>'+l+'</span>'; }).join('')+'</span></li>';
       }).join('');
-      return '<section class="sess"><div class="sess__h"><span class="sess__n">'+(oi+1)+'</span><h3>'+w.name+'</h3></div>'+
+      return '<section class="sess sess--ent"><div class="sess__h"><h3>'+w.name+'</h3></div>'+
         '<ol class="si">'+rows+'</ol></section>';
     }).join('');
-    sum.innerHTML = '<div class="sum__bar"><div class="wrap"><b>Resumen</b><button type="button" class="sum-btn" data-sum-close>'+
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>Volver</button></div></div>'+
-      '<div class="wrap sum__body"><div class="sum__head"><h2>Tu semana de entreno</h2><p>Lo mismo cada semana: estas son las sesiones con sus ejercicios, series y repeticiones.</p></div>'+
-      cards+'</div>';
+    sum.innerHTML = '<div class="sum__bar"><div class="wrap"><button type="button" class="gui__back" data-sum-close aria-label="Volver">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b>Resumen</b></div></div>'+
+      '<div class="wrap sum__body"><div class="tabs sum__tabs" role="tablist" aria-label="Qué ver">'+
+      '<button type="button" class="tab" role="tab" data-sumtab="entreno" aria-selected="'+(sumTab==='entreno')+'">Entrenamiento</button>'+
+      '<button type="button" class="tab" role="tab" data-sumtab="dieta" aria-selected="'+(sumTab==='dieta')+'">Dieta</button></div>'+
+      '<div class="sum__head"><p class="nuevo">Nuevas actualizaciones</p></div>'+
+      (sumTab === 'dieta' ? sumDieta() : cards)+'</div>';
   }
   document.body.appendChild(sum);
   var sumFrom = null;
@@ -1212,8 +1426,113 @@ h1 .script.nm.lt-name{display:inline-block;transform:translateY(45%);clip-path:i
     sum.classList.remove('open'); document.body.classList.remove('sum-on');
     if (sumFrom && sumFrom.focus) sumFrom.focus({preventScroll:true});
   }
-  sum.addEventListener('click',function(e){ if (e.target.closest('[data-sum-close]')) closeSum(); });
+  sum.addEventListener('click',function(e){ if (e.target.closest('[data-sum-close]')) closeSum(); var t = e.target.closest('[data-sumtab]'); if (t && t.getAttribute('data-sumtab') !== sumTab){ sumTab = t.getAttribute('data-sumtab'); buildSum(); } });
   document.addEventListener('keydown',function(e){ if (e.key==='Escape' && sum.classList.contains('open')) closeSum(); });
+
+  // --- Guía «Cómo leer las series» en pantalla aparte ---
+  var gui = document.createElement('div');
+  gui.className = 'sum gui'; gui.setAttribute('role','dialog'); gui.setAttribute('aria-modal','true'); gui.setAttribute('aria-label','Cómo leer las series');
+  gui.innerHTML = '<div class="sum__bar"><div class="wrap"><button type="button" class="gui__back" data-gui-close aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><b>Cómo leer las series</b></div></div><div class="wrap sum__body"></div>';
+  gui.querySelector('.sum__body').appendChild(document.querySelector('.legend .guide'));
+  document.body.appendChild(gui);
+  var guiFrom = null;
+  function openGui(){ guiFrom = document.activeElement; gui.scrollTop = 0; gui.classList.add('open'); document.body.classList.add('sum-on'); }
+  function closeGui(){ gui.classList.remove('open'); if (!document.querySelector('.sum.open')) document.body.classList.remove('sum-on'); if (guiFrom && guiFrom.focus) guiFrom.focus({preventScroll:true}); }
+  gui.addEventListener('click', function(e){ if (e.target.closest('[data-gui-close]')) closeGui(); });
+  document.addEventListener('keydown', function(e){ if (e.key==='Escape' && gui.classList.contains('open')) closeGui(); });
+  document.querySelector('.dock').addEventListener('click', function(){ if (gui.classList.contains('open')) closeGui(); }, true);
+  // Deslizar el dedo de izquierda a derecha para volver: la pantalla sigue al dedo
+  (function(){
+    var x0 = 0, y0 = 0, dx = 0, on = false, decided = false, horiz = false, t0 = 0, W = 1;
+    gui.style.touchAction = 'pan-y';
+    gui.addEventListener('pointerdown', function(e){
+      if (!gui.classList.contains('open') || (e.pointerType === 'mouse' && e.button !== 0)) return;
+      on = true; decided = false; horiz = false; dx = 0; x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); W = gui.clientWidth || innerWidth;
+    });
+    gui.addEventListener('pointermove', function(e){
+      if (!on) return;
+      var mx = e.clientX - x0, my = e.clientY - y0;
+      if (!decided){
+        if (Math.abs(mx) < 8 && Math.abs(my) < 8) return;
+        decided = true; horiz = mx > 0 && Math.abs(mx) > Math.abs(my) * 1.2;
+        if (!horiz){ on = false; return; }
+        try { gui.setPointerCapture(e.pointerId); } catch(_){}
+        gui.style.transition = 'none';
+      }
+      dx = Math.max(0, mx);
+      gui.style.transform = 'translateX(' + dx + 'px)';
+      gui.style.boxShadow = '-12px 0 32px rgba(80,30,45,' + (0.18 * (1 - dx / W)).toFixed(3) + ')';
+    });
+    function end(){
+      if (!on) return; on = false;
+      if (!horiz) return;
+      setTimeout(function(){ horiz = false; dx = 0; }, 80);
+      var v = dx / Math.max(1, Date.now() - t0);
+      if (dx > W * 0.33 || (v > 0.6 && dx > 40)){
+        gui.style.transition = 'transform .32s cubic-bezier(.2,.8,.2,1)';
+        gui.style.transform = 'translateX(' + W + 'px)';
+        setTimeout(function(){
+          gui.style.visibility = 'hidden'; closeGui();
+          setTimeout(function(){ gui.style.transition = gui.style.transform = gui.style.visibility = gui.style.boxShadow = ''; }, 60);
+        }, 320);
+      } else {
+        gui.style.transition = 'transform .45s cubic-bezier(.22,1,.36,1)';
+        gui.style.transform = 'translateX(0)';
+        setTimeout(function(){ gui.style.transition = gui.style.transform = gui.style.boxShadow = ''; }, 460);
+      }
+    }
+    gui.addEventListener('pointerup', end); gui.addEventListener('pointercancel', end);
+    gui.addEventListener('click', function(e){ if (horiz && dx > 8){ e.stopPropagation(); e.preventDefault(); } }, true);
+  })();
+  // --- La barra se encoge poco a poco al bajar y se expande al subir (sigue al dedo) ---
+  (function(){
+    var dock = document.querySelector('.dock'), p = 0, last = {}, snapT = null, RANGE = 240, dir = 0;
+    function setP(v, soft){
+      p = Math.max(0, Math.min(1, v));
+      dock.classList.toggle('dock--soft', !!soft);
+      dock.style.setProperty('--p', p.toFixed(3));
+    }
+    function onScroll(el, id){
+      var y = el === window ? window.scrollY : el.scrollTop;
+      if (last[id] == null){ last[id] = y; return; }
+      var d = y - last[id]; last[id] = y; if (d) dir = d > 0 ? 1 : -1;
+      if (y < 40) { setP(0, true); return; }
+      setP(p + d / RANGE, false);
+      clearTimeout(snapT);
+      snapT = setTimeout(function(){ setP(dir > 0 ? 1 : 0, true); }, 180);
+    }
+    window.addEventListener('scroll', function(){ onScroll(window,'w'); }, {passive:true});
+    [sum, rev].forEach(function(el, i){ el.addEventListener('scroll', function(){ onScroll(el,'s'+i); }, {passive:true}); });
+    dock.addEventListener('click', function(){ clearTimeout(snapT); setP(0, true); last = {}; }, true);
+    setP(0, false);
+  })();
+  // --- Barra inferior de cristal ---
+  (function(){
+    var dock = document.querySelector('.dock'), btn = function(n){ return dock.querySelector('[data-dock="'+n+'"]'); };
+    var PLAN_V = 'dic26'; // cambia este valor cada vez que haya plan nuevo y saldrá el puntito rojo en Resumen
+    function mark(){
+      var cur = rev.classList.contains('open') ? 'enviar' : sum.classList.contains('open') ? 'resumen' : (store._tab==='dieta' ? 'dieta' : 'entreno');
+      Array.prototype.forEach.call(dock.querySelectorAll('.dock__b'), function(b){ b.setAttribute('aria-current', b.getAttribute('data-dock')===cur); });
+      btn('resumen').classList.toggle('has-dot', store._planSeen !== PLAN_V);
+      var desde = store._sentTs || store._firstUse;
+      btn('enviar').classList.toggle('has-dot', !!store._pending || (Date.now()-desde > 7*864e5 && collect().length > 0));
+    }
+    dock.addEventListener('click', function(e){
+      var b = e.target.closest('.dock__b'); if (!b) return; var n = b.getAttribute('data-dock');
+      if (n === 'resumen'){ if (rev.classList.contains('open')) closeRev(); if (!sum.classList.contains('open')) openSum(); store._planSeen = PLAN_V; save(); }
+      else if (n === 'enviar'){ if (sum.classList.contains('open')) closeSum(); if (!rev.classList.contains('open')) openRev(); }
+      else {
+        if (sum.classList.contains('open')) closeSum();
+        if (rev.classList.contains('open')) closeRev();
+        if ((store._tab||'entreno') !== n) setTab(n); window.scrollTo({top:0, behavior:'smooth'});
+      }
+      mark();
+    });
+    new MutationObserver(mark).observe(sum, {attributes:true, attributeFilter:['class']}); new MutationObserver(mark).observe(rev, {attributes:true, attributeFilter:['class']});
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.addEventListener('click', function(){ setTimeout(mark); }); });
+    document.addEventListener('click', function(e){ if (e.target.closest('[data-sum]')){ store._planSeen = PLAN_V; save(); } setTimeout(mark, 50); });
+    mark();
+  })();
 
   // --- App instalable: aviso para añadirla a la pantalla de inicio + funcionamiento sin conexión ---
   (function(){
