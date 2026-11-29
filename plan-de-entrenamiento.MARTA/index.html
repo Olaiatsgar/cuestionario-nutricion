@@ -535,9 +535,33 @@ html body .sum-btn[data-guide]::before{content:'';position:absolute;left:10%;rig
 html body .si__dot{grid-row:span 2;align-self:start;width:6px;height:6px;margin-top:.55em;border-radius:50%;background:#BD6479;justify-self:center}
 html body .sum:not(.rev):not(.gui) .sum__bar .wrap{justify-content:flex-start}
 html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
+/* Entrada con mancuerna (igual que la app de Olaia) */
+.intro{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#BD6479 0%,#D493A2 50%,#F2DCE0 100%);transition:opacity .5s var(--ease);cursor:pointer}
+@keyframes breathe{0%{background-position:0 0}50%{background-position:12vw 8px}100%{background-position:-10vw -4px}}
+.intro.out{opacity:0;pointer-events:none}
+.intro__db{display:block;width:104px;height:104px;color:#fff;filter:drop-shadow(0 8px 18px rgba(110,40,60,.38)) drop-shadow(0 1px 2px rgba(110,40,60,.25));animation:dbIn .7s cubic-bezier(.34,1.56,.64,1) both,dbRep 1s cubic-bezier(.45,0,.55,1) 1.55s 1 both}
+/* Mancuerna cerrada que se abre: los discos salen del centro y la barra se estira */
+.intro__db .db-l,.intro__db .db-r,.intro__db .db-bar{transform-box:fill-box;transform-origin:center}
+.intro__db .db-l{animation:dbOpenL .85s cubic-bezier(.34,1.56,.64,1) .65s both}
+.intro__db .db-r{animation:dbOpenR .85s cubic-bezier(.34,1.56,.64,1) .65s both}
+.intro__db .db-bar{animation:dbBar .85s cubic-bezier(.34,1.56,.64,1) .65s both}
+@keyframes dbOpenL{0%{transform:translateX(3.2px)}100%{transform:none}}
+@keyframes dbOpenR{0%{transform:translateX(-3.2px)}100%{transform:none}}
+@keyframes dbBar{0%{transform:scaleX(0)}100%{transform:none}}
+.intro__db svg{width:100%;height:100%}
+@keyframes dbIn{0%{opacity:0;transform:translateY(30px) scale(.55)}100%{opacity:1;transform:none}}
+@keyframes dbRep{0%,100%{transform:none}35%{transform:translateY(-16px) rotate(-6deg)}70%{transform:translateY(2px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.intro__db,.intro__db .db-l,.intro__db .db-r,.intro__db .db-bar{animation:none}}
+.intro__wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.intro__sh{display:block;width:92px;height:14px;margin-top:4px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,30,48,.42),rgba(90,30,48,0));transform-origin:center;animation:shIn .7s cubic-bezier(.34,1.56,.64,1) both,shOpen .85s cubic-bezier(.34,1.56,.64,1) .65s both,shRep 1s cubic-bezier(.45,0,.55,1) 1.55s 1 both}
+@keyframes shIn{0%{opacity:0;transform:scaleX(.2)}100%{opacity:.7;transform:scaleX(.45)}}
+@keyframes shOpen{0%{opacity:.7;transform:scaleX(.45)}100%{opacity:1;transform:none}}
+@keyframes shRep{0%,100%{transform:none;opacity:1}35%{transform:scaleX(.78);opacity:.55}70%{transform:scaleX(1.03);opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro__sh{animation:none}}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__wrap"><span class="intro__db"><svg viewBox="0 0 24 24" fill="currentColor"><g class="db-l"><rect x="2.5" y="8.5" width="3.5" height="7" rx="1"/><rect x="6" y="6.5" width="2.8" height="11" rx="1"/></g><rect class="db-bar" x="8.8" y="10.9" width="6.4" height="2.2" rx="1.1"/><g class="db-r"><rect x="15.2" y="6.5" width="2.8" height="11" rx="1"/><rect x="18" y="8.5" width="3.5" height="7" rx="1"/></g></svg></span><span class="intro__sh" aria-hidden="true"></span></span></div>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
 
 <header class="wrap hero">
@@ -1143,6 +1167,9 @@ html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
     revBody.innerHTML = hq;
     h += '</div>';
     dietEl.innerHTML = h;
+    // Las tarjetas blancas suben poco a poco, igual que las semanas del entreno
+    Array.prototype.forEach.call(dietEl.querySelectorAll('.dcard, .dmeals > h3, .dmeals > .dhint, .dfold'), function(el, i){ el.setAttribute('data-pop',''); el.style.setProperty('--d', Math.min(i * 0.06, 0.6).toFixed(2) + 's'); });
+    popIn(dietEl);
     if (document.body.classList.contains('tab-dieta')) dietNav(W8, si);
   }
   // En Dieta, la barra de arriba va por semanas (todo el plan seguido)
@@ -1527,8 +1554,6 @@ html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
         if (rev.classList.contains('open')) closeRev();
         var cambia = (store._tab||'entreno') !== n;
         if (cambia) setTab(n); window.scrollTo({top:0, behavior:'smooth'});
-        // La dieta entra de abajo arriba, como las demás pantallas
-        if (cambia && n === 'dieta' && dietEl.animate) dietEl.animate([{ transform:'translateY(100vh)' }, { transform:'none' }], { duration:600, easing:'cubic-bezier(.22,1,.36,1)' });
       }
       mark();
     });
@@ -1579,6 +1604,13 @@ html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
   Array.prototype.forEach.call(document.querySelectorAll('.send__card,.guide'), function(el){ el.setAttribute('data-pop',''); });
   popIn(document);
 })();
+  // Entrada: mancuerna y a la app (tocar la pantalla la salta)
+  (function(){
+    var it = document.getElementById('intro'); if (!it) return;
+    var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function bye(){ if (!it.parentNode) return; it.classList.add('out'); setTimeout(function(){ it.remove(); }, 500); }
+    setTimeout(bye, rm ? 1200 : 2900); it.addEventListener('click', bye);
+  })();
 </script>
 </body>
 </html>
