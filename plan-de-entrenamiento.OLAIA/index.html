@@ -6,11 +6,11 @@
 <title>Plan de Olaia</title>
 <!-- App instalable (PWA): icono, nombre y pantalla completa al añadirla a la pantalla de inicio -->
 <link rel="manifest" href="manifest.webmanifest?v=2">
-<meta name="theme-color" content="#BD6479">
+<meta name="theme-color" content="#FCF4F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plan Olaia">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -536,13 +536,23 @@ html body .si__dot{grid-row:span 2;align-self:start;width:6px;height:6px;margin-
 html body .sum:not(.rev):not(.gui) .sum__bar .wrap{justify-content:flex-start}
 html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
 /* Olaia · entrada con mancuerna */
-.intro{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#BD6479 0%,#D493A2 50%,#F2DCE0 100%);transition:opacity .5s var(--ease);cursor:pointer}
+.intro{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:linear-gradient(to bottom,#D9A9AE 0%,#E4C1C3 40%,#EBD8D6 75%,#FCF4F5 100%);transition:opacity .5s var(--ease);cursor:pointer}
+.intro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 25% 30%,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 70%),radial-gradient(36% 50% at 78% 22%,rgba(196,120,132,.30) 0%,rgba(196,120,132,0) 70%);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);animation:breathe 7s ease-in-out infinite alternate}
+@keyframes breathe{0%{background-position:0 0}50%{background-position:12vw 8px}100%{background-position:-10vw -4px}}
 .intro.out{opacity:0;pointer-events:none}
-.intro__db{display:block;width:96px;height:96px;color:#fff;filter:drop-shadow(0 10px 24px rgba(110,40,60,.35));animation:dbIn 1.1s cubic-bezier(.34,1.56,.64,1) both,dbRep 1.2s cubic-bezier(.45,0,.55,1) 1.1s 1 both}
+.intro__db{display:block;width:104px;height:104px;color:#fff;filter:drop-shadow(0 8px 18px rgba(110,40,60,.38)) drop-shadow(0 1px 2px rgba(110,40,60,.25));animation:dbIn .7s cubic-bezier(.34,1.56,.64,1) both,dbRep 1s cubic-bezier(.45,0,.55,1) 1.55s 1 both}
+/* Mancuerna cerrada que se abre: los discos salen del centro y la barra se estira */
+.intro__db .db-l,.intro__db .db-r,.intro__db .db-bar{transform-box:fill-box;transform-origin:center}
+.intro__db .db-l{animation:dbOpenL .85s cubic-bezier(.34,1.56,.64,1) .65s both}
+.intro__db .db-r{animation:dbOpenR .85s cubic-bezier(.34,1.56,.64,1) .65s both}
+.intro__db .db-bar{animation:dbBar .85s cubic-bezier(.34,1.56,.64,1) .65s both}
+@keyframes dbOpenL{0%{transform:translateX(3.2px)}100%{transform:none}}
+@keyframes dbOpenR{0%{transform:translateX(-3.2px)}100%{transform:none}}
+@keyframes dbBar{0%{transform:scaleX(0)}100%{transform:none}}
 .intro__db svg{width:100%;height:100%}
-@keyframes dbIn{0%{opacity:0;transform:translateY(40px) scale(.5) rotate(-18deg)}100%{opacity:1;transform:none}}
+@keyframes dbIn{0%{opacity:0;transform:translateY(30px) scale(.55)}100%{opacity:1;transform:none}}
 @keyframes dbRep{0%,100%{transform:none}35%{transform:translateY(-16px) rotate(-6deg)}70%{transform:translateY(2px) rotate(2deg)}}
-@media (prefers-reduced-motion:reduce){.intro__db{animation:none}}
+@media (prefers-reduced-motion:reduce){.intro__db,.intro__db .db-l,.intro__db .db-r,.intro__db .db-bar{animation:none}}
 /* Olaia · sin título: los meses arriba del todo */
 html body .months{top:env(safe-area-inset-top,0px)}
 html body{padding-top:calc(env(safe-area-inset-top,0px) + 32px)}
@@ -559,10 +569,11 @@ html body .sum__tabs .tab[aria-selected="true"]{color:var(--ink);font-weight:700
 .sum__ind::before{content:"";position:absolute;left:12%;right:12%;top:1px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:.85}
 .sum__ind::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 80% at 50% 120%,rgba(233,170,180,.35),transparent 70%)}
 .sum__ind.stretch{scale:1 .8;transition:transform .19s cubic-bezier(.3,0,.6,1),width .19s cubic-bezier(.3,0,.6,1),scale .19s ease-out,opacity .3s}
+html body::before{background:#FCF4F5}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><span class="intro__db"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.5" width="3.5" height="7" rx="1" fill="currentColor"/><rect x="18" y="8.5" width="3.5" height="7" rx="1" fill="currentColor"/><path d="M6 12h12" stroke-width="2.2"/><rect x="6" y="6.5" width="2.8" height="11" rx="1" fill="currentColor"/><rect x="15.2" y="6.5" width="2.8" height="11" rx="1" fill="currentColor"/></svg></span></div>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__db"><svg viewBox="0 0 24 24" fill="currentColor"><g class="db-l"><rect x="2.5" y="8.5" width="3.5" height="7" rx="1"/><rect x="6" y="6.5" width="2.8" height="11" rx="1"/></g><rect class="db-bar" x="8.8" y="10.9" width="6.4" height="2.2" rx="1.1"/><g class="db-r"><rect x="15.2" y="6.5" width="2.8" height="11" rx="1"/><rect x="18" y="8.5" width="3.5" height="7" rx="1"/></g></svg></span></div>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
 
 
@@ -1635,7 +1646,7 @@ html body .sum__tabs .tab[aria-selected="true"]{color:var(--ink);font-weight:700
     var it = document.getElementById('intro'); if (!it) return;
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     function bye(){ if (!it.parentNode) return; it.classList.add('out'); setTimeout(function(){ it.remove(); }, 500); }
-    setTimeout(bye, rm ? 1200 : 2500); it.addEventListener('click', bye);
+    setTimeout(bye, rm ? 1200 : 2900); it.addEventListener('click', bye);
   })();
 </script>
 </body>
