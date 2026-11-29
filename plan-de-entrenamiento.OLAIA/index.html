@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Plan Olaia">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -536,8 +536,7 @@ html body .si__dot{grid-row:span 2;align-self:start;width:6px;height:6px;margin-
 html body .sum:not(.rev):not(.gui) .sum__bar .wrap{justify-content:flex-start}
 html body .sum:not(.rev):not(.gui) .sum__bar .wrap{min-height:56px}
 /* Olaia · entrada con mancuerna */
-.intro{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:linear-gradient(to bottom,#D9A9AE 0%,#E4C1C3 40%,#EBD8D6 75%,#FCF4F5 100%);transition:opacity .5s var(--ease);cursor:pointer}
-.intro::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(38% 55% at 25% 30%,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 70%),radial-gradient(36% 50% at 78% 22%,rgba(196,120,132,.30) 0%,rgba(196,120,132,0) 70%);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);animation:breathe 7s ease-in-out infinite alternate}
+.intro{position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#BD6479 0%,#D493A2 50%,#F2DCE0 100%);transition:opacity .5s var(--ease);cursor:pointer}
 @keyframes breathe{0%{background-position:0 0}50%{background-position:12vw 8px}100%{background-position:-10vw -4px}}
 .intro.out{opacity:0;pointer-events:none}
 .intro__db{display:block;width:104px;height:104px;color:#fff;filter:drop-shadow(0 8px 18px rgba(110,40,60,.38)) drop-shadow(0 1px 2px rgba(110,40,60,.25));animation:dbIn .7s cubic-bezier(.34,1.56,.64,1) both,dbRep 1s cubic-bezier(.45,0,.55,1) 1.55s 1 both}
@@ -569,11 +568,17 @@ html body .sum__tabs .tab[aria-selected="true"]{color:var(--ink);font-weight:700
 .sum__ind::before{content:"";position:absolute;left:12%;right:12%;top:1px;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,0));opacity:.85}
 .sum__ind::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(60% 80% at 50% 120%,rgba(233,170,180,.35),transparent 70%)}
 .sum__ind.stretch{scale:1 .8;transition:transform .19s cubic-bezier(.3,0,.6,1),width .19s cubic-bezier(.3,0,.6,1),scale .19s ease-out,opacity .3s}
-html body::before{background:#FCF4F5}
+html body::before{height:calc(env(safe-area-inset-top,0px) + 14px);background:linear-gradient(180deg,rgba(189,100,121,.32) 0%,rgba(189,100,121,.12) 60%,rgba(189,100,121,0) 100%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.intro__wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.intro__sh{display:block;width:92px;height:14px;margin-top:4px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,30,48,.42),rgba(90,30,48,0));transform-origin:center;animation:shIn .7s cubic-bezier(.34,1.56,.64,1) both,shOpen .85s cubic-bezier(.34,1.56,.64,1) .65s both,shRep 1s cubic-bezier(.45,0,.55,1) 1.55s 1 both}
+@keyframes shIn{0%{opacity:0;transform:scaleX(.2)}100%{opacity:.7;transform:scaleX(.45)}}
+@keyframes shOpen{0%{opacity:.7;transform:scaleX(.45)}100%{opacity:1;transform:none}}
+@keyframes shRep{0%,100%{transform:none;opacity:1}35%{transform:scaleX(.78);opacity:.55}70%{transform:scaleX(1.03);opacity:1}}
+@media (prefers-reduced-motion:reduce){.intro__sh{animation:none}}
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><span class="intro__db"><svg viewBox="0 0 24 24" fill="currentColor"><g class="db-l"><rect x="2.5" y="8.5" width="3.5" height="7" rx="1"/><rect x="6" y="6.5" width="2.8" height="11" rx="1"/></g><rect class="db-bar" x="8.8" y="10.9" width="6.4" height="2.2" rx="1.1"/><g class="db-r"><rect x="15.2" y="6.5" width="2.8" height="11" rx="1"/><rect x="18" y="8.5" width="3.5" height="7" rx="1"/></g></svg></span></div>
+<div class="intro" id="intro" aria-hidden="true"><span class="intro__wrap"><span class="intro__db"><svg viewBox="0 0 24 24" fill="currentColor"><g class="db-l"><rect x="2.5" y="8.5" width="3.5" height="7" rx="1"/><rect x="6" y="6.5" width="2.8" height="11" rx="1"/></g><rect class="db-bar" x="8.8" y="10.9" width="6.4" height="2.2" rx="1.1"/><g class="db-r"><rect x="15.2" y="6.5" width="2.8" height="11" rx="1"/><rect x="18" y="8.5" width="3.5" height="7" rx="1"/></g></svg></span><span class="intro__sh" aria-hidden="true"></span></span></div>
 <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span></div>
 
 
